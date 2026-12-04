@@ -10,7 +10,7 @@ public partial class SpikesTrap : Area3D
         Callable.From(() =>
         {
             if (!IsInstanceValid(this) || !IsInstanceValid(body)) return;
-            if (body is Player player) player.TakeSpikeDamage(this);
+            if (body is BasePlayer player) player.TakeSpikeDamage(this);
             else if (body is Enemy enemy) enemy.TakeSpikeDamage(this);
         }).CallDeferred();
     }

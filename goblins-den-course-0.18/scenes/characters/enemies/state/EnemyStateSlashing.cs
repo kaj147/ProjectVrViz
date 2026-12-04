@@ -17,7 +17,7 @@ public partial class EnemyStateSlashing : EnemyState
         _hasEmittedDamage = true;
         if (Enemy.WeaponReachRaycast.IsColliding())
         {
-            if (Enemy.WeaponReachRaycast.GetCollider() is Player player)
+            if (Enemy.WeaponReachRaycast.GetCollider() is BasePlayer player)
                 player.TryReceiveHit(Enemy, Enemy.Equipment.WeaponData.GetDamageDealt());
         }
         else AudioManager.Instance.Play("slash", Enemy.ActionAudioStreamPlayer);

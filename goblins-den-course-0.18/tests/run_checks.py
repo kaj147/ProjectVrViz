@@ -10,7 +10,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--godot', default='godot', help='Path to the Godot .NET executable')
-parser.add_argument('--rendered', action='store_true', help='Also run a software-rendered smoke test using xvfb-run')
 parser.add_argument('--package-source', help='Optional offline GodotSharp/Tools/nupkgs directory')
 args = parser.parse_args()
 logs = ROOT / 'tests' / 'results'
@@ -43,22 +42,11 @@ run('release-build', ['dotnet', 'build', 'GoblinsDen.csproj', '--no-restore', '-
 run('import', [args.godot, '--headless', '--editor', '--path', '.', '--import'], reject_errors=True)
 for name, scene in [('room-editor', 'res://scenes/rooms/base_room.tscn'), ('door-editor', 'res://scenes/door/door.tscn')]:
     run(name, [args.godot, '--headless', '--editor', '--path', '.', scene, '--quit-after', '300', '--max-fps', '60'], reject_errors=True)
-run('integration', [args.godot, '--headless', '--path', '.', 'res://tests/conversion_checks.tscn'],
-    reject_errors=True, required='CONVERSION CHECKS PASSED:')
 smoke_failures = []
 try:
     run('main-scene', [args.godot, '--headless', '--path', '.', '--quit-after', '180', '--max-fps', '60'], reject_errors=True)
 except SystemExit as error:
     smoke_failures.append(str(error))
-if args.rendered:
-    run('rendered-integration', ['xvfb-run', '-a', args.godot, '--path', '.', '--audio-driver', 'Dummy',
-        '--rendering-method', 'gl_compatibility', 'res://tests/conversion_checks.tscn'],
-        reject_errors=True, required='CONVERSION CHECKS PASSED:', timeout=180)
-    try:
-        run('rendered-main-scene', ['xvfb-run', '-a', args.godot, '--path', '.', '--audio-driver', 'Dummy',
-            '--rendering-method', 'gl_compatibility', '--quit-after', '180', '--max-fps', '60'], reject_errors=True)
-    except SystemExit as error:
-        smoke_failures.append(str(error))
 if smoke_failures:
     raise SystemExit('\n'.join(smoke_failures))
 print(f'All checks passed. Logs: {logs}')

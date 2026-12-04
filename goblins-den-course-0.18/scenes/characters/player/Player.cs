@@ -2,11 +2,10 @@ using Godot;
 using System;
 
 [GlobalClass]
-public partial class Player : CharacterBody3D
+public partial class Player : BasePlayer
 {
     [Export] public float Acceleration { get; set; }
     [Export] public float JumpForce { get; set; }
-    [Export] public float Gravity { get; set; }
     [Export] public float MouseSensitivity { get; set; }
     [Export] public float RunSpeed { get; set; }
     [Export] public float WalkSpeed { get; set; }
@@ -15,11 +14,7 @@ public partial class Player : CharacterBody3D
     public Camera3D Camera { get; private set; }
     public AudioStreamPlayer3D FootstepAudioStreamPlayer { get; private set; }
     public RayCast3D KickRaycast { get; private set; }
-    public EquipmentComponent Equipment { get; private set; }
-    public HealthComponent Health { get; private set; }
-    public RayCast3D SelectRaycast { get; private set; }
     public AudioStreamPlayer3D VocalAudioStreamPlayer { get; private set; }
-    public RayCast3D WeaponReachRaycast { get; private set; }
     public enum State { Moving, PickingUp, Throwing, Slashing, Kicking, Blocking, Hurt, Dying }
     public State CurrentState { get; private set; }
     public PlayerState StateNode { get; private set; }
@@ -38,10 +33,8 @@ public partial class Player : CharacterBody3D
         Health = GetNode<HealthComponent>("%HealthComponent");
         SelectRaycast = GetNode<RayCast3D>("%SelectRaycast");
         VocalAudioStreamPlayer = GetNode<AudioStreamPlayer3D>("%VocalAudioStreamPlayer");
-        WeaponReachRaycast = GetNode<RayCast3D>("%WeaponReachRaycast");
         Input.MouseMode = Input.MouseModeEnum.Captured;
-        GameState.Instance.RegisterPlayer(this);
-        GameEvents.Instance.EmitSignal(GameEvents.SignalName.PlayerSpawned, this);
+        RegisterPlayer();
         GameEvents.Instance.CurrentKeysChanged += OnCurrentKeysChanged;
         SwitchState(State.Moving);
     }
@@ -107,7 +100,7 @@ public partial class Player : CharacterBody3D
         CurrentPickableFocusedItem = target;
         if (IsInstanceValid(target)) target.Highlight();
     }
-    public void TryReceiveHit(Enemy source, int damage)
+    public override void TryReceiveHit(Enemy source, int damage)
     {
         if (StateNode.CanGetHurt())
         {
@@ -123,8 +116,8 @@ public partial class Player : CharacterBody3D
         }
     }
     public bool CanPickupObject() => IsInstanceValid(CurrentPickableFocusedItem) && !CurrentPickableFocusedItem.IsQueuedForDeletion();
-    public void TakeAcidDamage() { if (StateNode.CanDie()) SwitchState(State.Dying); }
-    public void TakeSpikeDamage(SpikesTrap trap)
+    public override void TakeAcidDamage() { if (StateNode.CanDie()) SwitchState(State.Dying); }
+    public override void TakeSpikeDamage(SpikesTrap trap)
     {
         SwitchState(State.Hurt, new PlayerStateData().SetDamage(5).SetImpactDirection(trap.GlobalPosition.DirectionTo(GlobalPosition)));
     }

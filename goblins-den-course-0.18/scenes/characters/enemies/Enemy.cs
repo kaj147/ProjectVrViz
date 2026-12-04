@@ -8,7 +8,7 @@ public partial class Enemy : CharacterBody3D
     [Signal] public delegate void ScreamedEventHandler();
     [Export] public int DurationBetweenAttacks { get; set; }
     [Export] public int DurationStun { get; set; }
-    [Export] public Player Player { get; set; }
+    [Export] public BasePlayer Player { get; set; }
     [Export] public float Speed { get; set; }
     public AudioStreamPlayer3D ActionAudioStreamPlayer { get; private set; }
     public AnimationPlayer AnimationPlayer { get; private set; }
@@ -45,7 +45,7 @@ public partial class Enemy : CharacterBody3D
         PresenceLight = GetNode<OmniLight3D>("%PresenceLight");
         VocalAudioStreamPlayer = GetNode<AudioStreamPlayer3D>("%VocalAudioStreamPlayer");
         WeaponReachRaycast = GetNode<RayCast3D>("%WeaponReachRaycast");
-        GetNode<Area3D>("%PlayerDetectionArea").BodyEntered += body => { if (body is Player player) Player = player; };
+        GetNode<Area3D>("%PlayerDetectionArea").BodyEntered += body => { if (body is BasePlayer player) Player = player; };
         HealthIndicator.Refresh(Health.CurrentLife, Health.MaxLife);
         SwitchState(State.Moving);
     }
@@ -88,14 +88,14 @@ public partial class Enemy : CharacterBody3D
     }
     public bool HasRegisteredPlayer() => IsInstanceValid(Player);
     public bool IsPlayerWithinReach() => HasRegisteredPlayer() && Equipment.HasWeapon() && WeaponReachRaycast.IsColliding();
-    public void TryReceiveHit(Player source, int damage)
+    public void TryReceiveHit(BasePlayer source, int damage)
     {
         Player = source;
         EmitSignal(SignalName.Screamed);
         var data = new EnemyStateData().SetDamage(damage).SetImpactDirection(source.GlobalPosition.DirectionTo(GlobalPosition));
         SwitchState(!Equipment.HasShield() || StateNode.CanGetHurt() ? State.Hurt : State.Blocking, data);
     }
-    public void TryReceiveKick(Player source)
+    public void TryReceiveKick(BasePlayer source)
     {
         Player = source;
         EmitSignal(SignalName.Screamed);

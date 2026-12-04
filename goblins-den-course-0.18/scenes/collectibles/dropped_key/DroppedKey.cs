@@ -20,7 +20,7 @@ public partial class DroppedKey : RigidBody3D
     }
     private void OnPlayerEntered(Node3D body)
     {
-        if (body is not Player) return;
+        if (body is not BasePlayer) return;
         GameState.Instance.ObtainKey(Color);
         QueueFree();
     }

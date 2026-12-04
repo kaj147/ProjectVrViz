@@ -32,9 +32,10 @@ public partial class UI : CanvasLayer
         events.PossibleActionChanged -= OnPossibleActionChanged;
         events.CurrentKeysChanged -= OnCurrentKeysChanged;
     }
-    private void OnPlayerHurt(Player player)
+    private void OnPlayerHurt(BasePlayer player)
     {
-        _health.Refresh(player.Health.CurrentLife, player.Health.MaxLife);
+        if (player.Health != null)
+            _health.Refresh(player.Health.CurrentLife, player.Health.MaxLife);
         var tween = CreateTween();
         var vignette = GetNode<Panel>("%HurtVignette");
         tween.TweenProperty(vignette, "modulate:a", 1.0, 0.1);
@@ -47,9 +48,10 @@ public partial class UI : CanvasLayer
         OnCurrentKeysChanged(Door.KeyColor.None);
         OnPossibleActionChanged("");
     }
-    private void OnPlayerSpawned(Player player)
+    private void OnPlayerSpawned(BasePlayer player)
     {
-        _health.Refresh(player.Health.CurrentLife, player.Health.MaxLife);
+        if (player.Health != null)
+            _health.Refresh(player.Health.CurrentLife, player.Health.MaxLife);
         OnCurrentKeysChanged(Door.KeyColor.None);
     }
     private void OnWeaponChanged(WeaponData data)

@@ -10,7 +10,7 @@ public partial class AcidTrap : Area3D
         Callable.From(() =>
         {
             if (!IsInstanceValid(this) || !IsInstanceValid(body)) return;
-            if (body is Player player) player.TakeAcidDamage();
+            if (body is BasePlayer player) player.TakeAcidDamage();
             else if (body is Enemy enemy) enemy.TakeAcidDamage();
         }).CallDeferred();
     }

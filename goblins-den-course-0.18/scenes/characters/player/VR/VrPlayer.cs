@@ -1,11 +1,10 @@
 using Godot;
 
 [GlobalClass]
-public partial class VRPlayer : CharacterBody3D
+public partial class VRPlayer : BasePlayer
 {
     [Export] public float WalkSpeed { get; set; } = 3.0f;
     [Export] public float Acceleration { get; set; } = 8.0f;
-    [Export] public float Gravity { get; set; } = 20.0f;
     [Export] public float SnapTurnAngle { get; set; } = 45.0f;
     [Export] public float StickDeadzone { get; set; } = 0.25f;
 
@@ -29,7 +28,11 @@ public partial class VRPlayer : CharacterBody3D
         selectRaycast = rightHand.GetNode<RayCast3D>("SelectRaycast");
         weaponReachRaycast = rightHand.GetNode<RayCast3D>("WeaponReachRaycast");
 
+        SelectRaycast = selectRaycast;
+        WeaponReachRaycast = weaponReachRaycast;
+
         EnableOpenXR();
+        RegisterPlayer();
     }
 
     private void EnableOpenXR()

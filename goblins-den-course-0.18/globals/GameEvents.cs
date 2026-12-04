@@ -9,8 +9,8 @@ public partial class GameEvents : Node
     [Signal] public delegate void CurrentKeysChangedEventHandler(Door.KeyColor color);
     [Signal] public delegate void LevelRestartedEventHandler();
     [Signal] public delegate void PlayerDeadEventHandler();
-    [Signal] public delegate void PlayerHurtEventHandler(Player player);
-    [Signal] public delegate void PlayerSpawnedEventHandler(Player player);
+    [Signal] public delegate void PlayerHurtEventHandler(BasePlayer player);
+    [Signal] public delegate void PlayerSpawnedEventHandler(BasePlayer player);
     [Signal] public delegate void PossibleActionChangedEventHandler(string action);
     [Signal] public delegate void ShieldChangedEventHandler(ShieldData shieldData);
     [Signal] public delegate void WeaponChangedEventHandler(WeaponData weaponData);
