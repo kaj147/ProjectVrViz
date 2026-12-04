@@ -1,7 +1,7 @@
 using Godot;
 
 [GlobalClass]
-public partial class VRPlayer : BasePlayer
+public partial class VrPlayer : BasePlayer
 {
     [Export] public float WalkSpeed { get; set; } = 3.0f;
     [Export] public float Acceleration { get; set; } = 8.0f;
