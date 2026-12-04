@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dmv4fp8obk1bx"]
+
+[ext_resource type="Script" uid="uid://b1g8r6vom2u3q" path="res://scenes/characters/player/VR/VrPlayer.cs" id="1_x5k7g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vrplayer"]
+radius = 0.55
+height = 1.7
+
+[node name="VrPlayer" type="CharacterBody3D" unique_id=517584306]
+collision_layer = 2
+collision_mask = 101
+script = ExtResource("1_x5k7g")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1881541568]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=303847200]
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=342330040]
+tracker = &"/user/hand/left"
+pose = &"aim"
+
+[node name="LeftRayCast" type="RayCast3D" parent="XROrigin3D/LeftHand" unique_id=1440005183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+target_position = Vector3(0, 0, -2)
+collision_mask = 8
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=537937100]
+tracker = &"/user/hand/right"
+pose = &"aim"
+
+[node name="SelectRaycast" type="RayCast3D" parent="XROrigin3D/RightHand" unique_id=893898469]
+target_position = Vector3(0, 0, -2)
+collision_mask = 8
+
+[node name="WeaponReachRaycast" type="RayCast3D" parent="XROrigin3D/RightHand" unique_id=1534394868]
+target_position = Vector3(0, 0, -3)
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=330882319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_vrplayer")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1579908988]
