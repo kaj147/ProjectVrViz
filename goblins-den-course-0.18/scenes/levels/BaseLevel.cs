@@ -28,7 +28,7 @@ public partial class BaseLevel : Node3D
 
             Node vrNode = vrScene.Instantiate();
 
-            if (vrNode is not VRPlayer)
+            if (vrNode is not VrPlayer)
             {
                 var vrScript = GD.Load<CSharpScript>(
                     "res://scenes/characters/player/VR/VrPlayer.cs"
@@ -38,7 +38,7 @@ public partial class BaseLevel : Node3D
                     vrNode.SetScript(vrScript);
             }
 
-            if (vrNode is VRPlayer vrPlayer)
+            if (vrNode is VrPlayer vrPlayer)
             {
                 AddChild(vrPlayer);
                 vrPlayer.GlobalTransform = GetNode<Node3D>("%PlayerSpawn").GlobalTransform;
