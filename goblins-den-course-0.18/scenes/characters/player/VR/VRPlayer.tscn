@@ -3,8 +3,7 @@
 [ext_resource type="Script" uid="uid://b1g8r6vom2u3q" path="res://scenes/characters/player/VR/VrPlayer.cs" id="1_x5k7g"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vrplayer"]
-radius = 0.55
-height = 1.7
+radius = 0.3
 
 [node name="VrPlayer" type="CharacterBody3D" unique_id=517584306]
 collision_layer = 2
@@ -20,7 +19,6 @@ tracker = &"left_hand"
 pose = &"aim"
 
 [node name="LeftRayCast" type="RayCast3D" parent="XROrigin3D/LeftHand" unique_id=1440005183]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 target_position = Vector3(0, 0, -2)
 collision_mask = 8
 
