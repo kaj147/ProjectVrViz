@@ -18,13 +18,30 @@ public partial class BaseLevel : Node3D
         {
             GetViewport().UseXR = true;
 
-            var vrPlayer = GD.Load<PackedScene>(
+            var vrScene = GD.Load<PackedScene>(
                 "res://scenes/characters/player/VR/VRPlayer.tscn"
-            ).Instantiate<VRPlayer>();
+            );
 
-            AddChild(vrPlayer);
-            vrPlayer.GlobalTransform = GetNode<Node3D>("%PlayerSpawn").GlobalTransform;
-            GD.Print("VR player spawned");
+            Node vrNode = vrScene.Instantiate();
+
+            if (vrNode is VRPlayer vrPlayer)
+            {
+                AddChild(vrPlayer);
+                vrPlayer.GlobalTransform = GetNode<Node3D>("%PlayerSpawn").GlobalTransform;
+                GD.Print("VR player spawned");
+            }
+            else
+            {
+                vrNode.QueueFree();
+                GD.PushError("VRPlayer scene root is not using VrPlayer.cs. Spawning desktop player instead.");
+
+                var player = GD.Load<PackedScene>(
+                    "res://scenes/characters/player/player.tscn"
+                ).Instantiate<Player>();
+
+                AddChild(player);
+                player.GlobalTransform = GetNode<Node3D>("%PlayerSpawn").GlobalTransform;
+            }
         }
         else
         {
