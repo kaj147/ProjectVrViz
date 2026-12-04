@@ -11,14 +11,14 @@ public partial class PlayerStatePickingUp : PlayerState
         if (item.WeaponData != null)
         {
             Player.AnimationPlayer.Play("pickup");
-            OnAnimationFinished(() => Transition(Player.State.Moving));
+            OnAnimationFinished(() => Transition(BasePlayer.State.Moving));
             Player.Equipment.EquipWeapon(item.WeaponData, item.GlobalTransform);
             AudioManager.Instance.Play("sword-pickup", Player.ActionAudioStreamPlayer);
         }
         else if (item.ShieldData != null)
         {
             Player.AnimationPlayer.Play("pickup");
-            OnAnimationFinished(() => Transition(Player.State.Moving));
+            OnAnimationFinished(() => Transition(BasePlayer.State.Moving));
             Player.Equipment.EquipShield(item.ShieldData, item.GlobalTransform);
             AudioManager.Instance.Play("pick-up", Player.ActionAudioStreamPlayer);
         }
@@ -34,6 +34,6 @@ public partial class PlayerStatePickingUp : PlayerState
     public override void _PhysicsProcess(double delta) => Player.ProcessMovement(delta, 0.2f);
     public override void _Process(double delta)
     {
-        if (Input.IsActionJustPressed("action") && _isCarrying) Transition(Player.State.Throwing);
+        if (Input.IsActionJustPressed("action") && _isCarrying) Transition(BasePlayer.State.Throwing);
     }
 }

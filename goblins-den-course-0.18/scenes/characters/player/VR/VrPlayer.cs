@@ -3,8 +3,6 @@ using Godot;
 [GlobalClass]
 public partial class VrPlayer : BasePlayer
 {
-    [Export] public float WalkSpeed { get; set; } = 3.0f;
-    [Export] public float Acceleration { get; set; } = 8.0f;
     [Export] public float SnapTurnAngle { get; set; } = 45.0f;
     [Export] public float StickDeadzone { get; set; } = 0.25f;
 
@@ -16,6 +14,7 @@ public partial class VrPlayer : BasePlayer
     private RayCast3D weaponReachRaycast;
     private PickableItem currentPickableFocusedItem;
     private bool snapTurnConsumed;
+    private ulong lastControllerLog;
 
     public override void _Ready()
     {
@@ -32,6 +31,7 @@ public partial class VrPlayer : BasePlayer
         WeaponReachRaycast = weaponReachRaycast;
 
         EnableOpenXR();
+        GD.Print($"VR controllers configured - left tracker: {leftHand.Tracker}, right tracker: {rightHand.Tracker}");
         RegisterPlayer();
     }
 
@@ -59,7 +59,7 @@ public partial class VrPlayer : BasePlayer
         CheckSelection();
     }
 
-    private void ProcessMovement(double delta)
+    public override void ProcessMovement(double delta, float speedMultiplier = 1.0f)
     {
         Vector2 movement = GetMovementInput();
 
@@ -87,8 +87,19 @@ public partial class VrPlayer : BasePlayer
         if (leftHand != null)
         {
             Vector2 stick = leftHand.GetVector2("primary");
+            if (stick.Length() == 0.0f)
+                stick = leftHand.GetVector2("secondary");
+
             if (stick.Length() > StickDeadzone)
+            {
+                ulong now = Time.GetTicksMsec();
+                if (now - lastControllerLog > 1000)
+                {
+                    lastControllerLog = now;
+                    GD.Print($"VR movement stick: {stick}");
+                }
                 return stick;
+            }
         }
 
         return Input.GetVector(
@@ -106,8 +117,19 @@ public partial class VrPlayer : BasePlayer
         if (rightHand != null)
         {
             Vector2 stick = rightHand.GetVector2("primary");
-            if (Mathf.Abs(stick.X) > StickDeadzone)
+            if (stick.Length() == 0.0f)
+                stick = rightHand.GetVector2("secondary");
+
+            if (stick.Length() > StickDeadzone)
+            {
+                ulong now = Time.GetTicksMsec();
+                if (now - lastControllerLog > 1000)
+                {
+                    lastControllerLog = now;
+                    GD.Print($"VR snap turn stick: {stick}");
+                }
                 turnInput = Mathf.Sign(stick.X);
+            }
         }
 
         if (turnInput == 0.0f)
@@ -146,7 +168,7 @@ public partial class VrPlayer : BasePlayer
             target.Highlight();
     }
 
-    public bool CanPickupObject()
+    public override bool CanPickupObject()
     {
         return IsInstanceValid(currentPickableFocusedItem) &&
                !currentPickableFocusedItem.IsQueuedForDeletion();

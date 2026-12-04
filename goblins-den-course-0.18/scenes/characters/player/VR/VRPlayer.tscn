@@ -16,7 +16,7 @@ script = ExtResource("1_x5k7g")
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=303847200]
 
 [node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=342330040]
-tracker = &"/user/hand/left"
+tracker = &"left_hand"
 pose = &"aim"
 
 [node name="LeftRayCast" type="RayCast3D" parent="XROrigin3D/LeftHand" unique_id=1440005183]
@@ -25,7 +25,7 @@ target_position = Vector3(0, 0, -2)
 collision_mask = 8
 
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=537937100]
-tracker = &"/user/hand/right"
+tracker = &"right_hand"
 pose = &"aim"
 
 [node name="SelectRaycast" type="RayCast3D" parent="XROrigin3D/RightHand" unique_id=893898469]

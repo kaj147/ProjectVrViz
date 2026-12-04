@@ -7,11 +7,11 @@ public partial class PlayerStateMoving : PlayerState
     private ulong _lastFootstep = Time.GetTicksMsec();
     public override void _Process(double delta)
     {
-        if (Input.IsActionJustPressed("use") && Player.CanPickupObject()) Transition(Player.State.PickingUp);
-        else if (Input.IsActionJustPressed("throw") && Player.Equipment.HasWeapon()) Transition(Player.State.Throwing);
-        else if (Input.IsActionJustPressed("action") && Player.Equipment.HasWeapon()) Transition(Player.State.Slashing);
-        else if (Input.IsActionJustPressed("kick")) Transition(Player.State.Kicking);
-        else if (Input.IsActionJustPressed("block") && Player.Equipment.HasShield()) Transition(Player.State.Blocking);
+        if (Input.IsActionJustPressed("use") && Player.CanPickupObject()) Transition(BasePlayer.State.PickingUp);
+        else if (Input.IsActionJustPressed("throw") && Player.Equipment.HasWeapon()) Transition(BasePlayer.State.Throwing);
+        else if (Input.IsActionJustPressed("action") && Player.Equipment.HasWeapon()) Transition(BasePlayer.State.Slashing);
+        else if (Input.IsActionJustPressed("kick")) Transition(BasePlayer.State.Kicking);
+        else if (Input.IsActionJustPressed("block") && Player.Equipment.HasShield()) Transition(BasePlayer.State.Blocking);
         else if (Player.IsOnFloor() && Input.IsActionJustPressed("jump"))
         {
             Player.Velocity = new Vector3(Player.Velocity.X, Player.JumpForce, Player.Velocity.Z);

@@ -7,7 +7,7 @@ public partial class PlayerStateKicking : PlayerState
     public override void _EnterTree()
     {
         Player.AnimationPlayer.Play("kick");
-        OnAnimationFinished(() => Transition(Player.State.Moving));
+        OnAnimationFinished(() => Transition(BasePlayer.State.Moving));
         if (Player.KickRaycast.IsColliding())
         {
             if (Player.KickRaycast.GetCollider() is Door door)

@@ -9,7 +9,7 @@ public partial class PlayerStateSlashing : PlayerState
     public override void _EnterTree()
     {
         Player.AnimationPlayer.Play("slash");
-        OnAnimationFinished(() => Transition(Player.State.Moving));
+        OnAnimationFinished(() => Transition(BasePlayer.State.Moving));
     }
     public override void _Process(double delta)
     {

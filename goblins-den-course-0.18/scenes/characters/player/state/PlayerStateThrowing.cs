@@ -17,7 +17,7 @@ public partial class PlayerStateThrowing : PlayerState
         OnAnimationFinished(() =>
         {
             if (!_hasThrownFurniture && Player.Equipment.HasWeapon()) Player.Equipment.ThrowWeapon();
-            Transition(Player.State.Moving);
+            Transition(BasePlayer.State.Moving);
         });
     }
     public override void _PhysicsProcess(double delta) => Player.ProcessMovement(delta);

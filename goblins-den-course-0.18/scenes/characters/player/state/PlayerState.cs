@@ -4,14 +4,14 @@ using System;
 [GlobalClass]
 public partial class PlayerState : Node
 {
-    protected Player Player { get; private set; }
+    protected BasePlayer Player { get; private set; }
     protected PlayerStateData Data { get; private set; }
     private Action _animationCallback;
     private SceneTreeTimer _timer;
     private Action _timerCallback;
     protected bool Active { get; private set; } = true;
-    public void Initialize(Player actor, PlayerStateData data) { Player = actor; Data = data; }
-    protected void Transition(Player.State state, PlayerStateData data = null)
+    public void Initialize(BasePlayer actor, PlayerStateData data) { Player = actor; Data = data; }
+    protected void Transition(BasePlayer.State state, PlayerStateData data = null)
     {
         if (Active) Callable.From(() => { if (Active) Player.SwitchState(state, data); }).CallDeferred();
     }

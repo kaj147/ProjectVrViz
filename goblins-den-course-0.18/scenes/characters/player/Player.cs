@@ -4,22 +4,7 @@ using System;
 [GlobalClass]
 public partial class Player : BasePlayer
 {
-    [Export] public float Acceleration { get; set; }
-    [Export] public float JumpForce { get; set; }
     [Export] public float MouseSensitivity { get; set; }
-    [Export] public float RunSpeed { get; set; }
-    [Export] public float WalkSpeed { get; set; }
-    public AudioStreamPlayer3D ActionAudioStreamPlayer { get; private set; }
-    public AnimationPlayer AnimationPlayer { get; private set; }
-    public Camera3D Camera { get; private set; }
-    public AudioStreamPlayer3D FootstepAudioStreamPlayer { get; private set; }
-    public RayCast3D KickRaycast { get; private set; }
-    public AudioStreamPlayer3D VocalAudioStreamPlayer { get; private set; }
-    public enum State { Moving, PickingUp, Throwing, Slashing, Kicking, Blocking, Hurt, Dying }
-    public State CurrentState { get; private set; }
-    public PlayerState StateNode { get; private set; }
-    public PickableItem CurrentPickableFocusedItem { get; private set; }
-    public Vector3 PushbackForce;
     private Vector2 _inputDir;
     private string _currentPossibleAction = "";
     public override void _Ready()
@@ -51,7 +36,7 @@ public partial class Player : BasePlayer
         if (action != _currentPossibleAction) GameEvents.Instance.EmitSignal(GameEvents.SignalName.PossibleActionChanged, action);
         _currentPossibleAction = action;
     }
-    public void ProcessMovement(double delta, float speedMultiplier = 1)
+    public override void ProcessMovement(double delta, float speedMultiplier = 1)
     {
         var input = new Vector3(_inputDir.X, 0, -_inputDir.Y);
         float speed = (Input.IsActionPressed("run") ? RunSpeed : WalkSpeed) * speedMultiplier;
@@ -70,7 +55,7 @@ public partial class Player : BasePlayer
         rotation.X = Mathf.Clamp(rotation.X, Mathf.DegToRad(-70), Mathf.DegToRad(70));
         Camera.Rotation = rotation;
     }
-    public void SwitchState(State state, PlayerStateData data = null)
+    public override void SwitchState(State state, PlayerStateData data = null)
     {
         if (StateNode != null)
         {
@@ -115,7 +100,7 @@ public partial class Player : BasePlayer
             source.TryStun();
         }
     }
-    public bool CanPickupObject() => IsInstanceValid(CurrentPickableFocusedItem) && !CurrentPickableFocusedItem.IsQueuedForDeletion();
+    public override bool CanPickupObject() => IsInstanceValid(CurrentPickableFocusedItem) && !CurrentPickableFocusedItem.IsQueuedForDeletion();
     public override void TakeAcidDamage() { if (StateNode.CanDie()) SwitchState(State.Dying); }
     public override void TakeSpikeDamage(SpikesTrap trap)
     {

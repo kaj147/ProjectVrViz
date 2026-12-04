@@ -12,12 +12,12 @@ public partial class PlayerStateHurt : PlayerState
         Player.PushbackForce += Data.ImpactDirection * 2.5f;
         Player.Health.TakeDamage(Data.Damage);
         GameEvents.Instance.EmitSignal(GameEvents.SignalName.PlayerHurt, Player);
-        if (Player.Health.IsDead()) Transition(Player.State.Dying);
+        if (Player.Health.IsDead()) Transition(BasePlayer.State.Dying);
         else AudioManager.Instance.Play("hurt", Player.VocalAudioStreamPlayer);
     }
     public override void _PhysicsProcess(double delta)
     {
         Player.ProcessMovement(delta);
-        if (Time.GetTicksMsec() - _hurtStart > 200) Transition(Player.State.Moving);
+        if (Time.GetTicksMsec() - _hurtStart > 200) Transition(BasePlayer.State.Moving);
     }
 }

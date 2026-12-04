@@ -145,3 +145,4 @@ renderer/rendering_method.mobile="gl_compatibility"
 [xr]
 
 openxr/enabled=true
+openxr/default_action_map="res://openxr_action_map.tres"
