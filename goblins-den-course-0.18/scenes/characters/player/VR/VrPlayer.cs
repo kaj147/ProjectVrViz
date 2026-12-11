@@ -39,12 +39,6 @@ public partial class VrPlayer : BasePlayer
     {
         XRInterface xrInterface = XRServer.FindInterface("OpenXR");
 
-        if (xrInterface != null && xrInterface.IsInitialized())
-        {
-            GetViewport().UseXR = true;
-            return;
-        }
-
         if (xrInterface != null && xrInterface.Initialize())
             GetViewport().UseXR = true;
     }
@@ -73,7 +67,7 @@ public partial class VrPlayer : BasePlayer
         forward = forward.Normalized();
         right = right.Normalized();
 
-        Vector3 desiredVelocity = (right * movement.X - forward * movement.Y) * WalkSpeed;
+        Vector3 desiredVelocity = (right * movement.X + forward * movement.Y) * WalkSpeed;
         Vector3 velocity = Velocity;
         velocity.X = Mathf.MoveToward(velocity.X, desiredVelocity.X, Acceleration * (float)delta);
         velocity.Z = Mathf.MoveToward(velocity.Z, desiredVelocity.Z, Acceleration * (float)delta);
@@ -105,8 +99,8 @@ public partial class VrPlayer : BasePlayer
         return Input.GetVector(
             "VrMoveLeft",
             "VrMoveRight",
-            "VrMoveBack",
-            "VrMoveForward"
+            "VrMoveForward",
+            "VrMoveBack"
         );
     }
 

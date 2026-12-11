@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://du4iytvqujxe7"]
 
-[ext_resource type="Script" path="res://scenes/world/World.cs" id="1_6m72w"]
+[ext_resource type="Script" uid="uid://57jviruhcy1v" path="res://scenes/world/World.cs" id="1_6m72w"]
 [ext_resource type="PackedScene" uid="uid://37tccejpw454" path="res://scenes/ui/ui.tscn" id="2_sl2e5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4rhad"]

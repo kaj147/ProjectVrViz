@@ -22,10 +22,16 @@ GameEvents="*res://globals/GameEvents.cs"
 HitStopServer="*res://globals/HitStopServer.cs"
 FxHelper="*res://globals/FxHelper.cs"
 AudioManager="*res://globals/audio_manager.tscn"
+XRToolsUserSettings="*uid://bqgb8i74tm0t"
+XRToolsRumbleManager="*uid://by853dk86g1qw"
 
 [dotnet]
 
 project/assembly_name="GoblinsDen"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot-xr-tools/plugin.cfg")
 
 [filesystem]
 
@@ -145,4 +151,3 @@ renderer/rendering_method.mobile="gl_compatibility"
 [xr]
 
 openxr/enabled=true
-openxr/default_action_map="res://openxr_action_map.tres"
