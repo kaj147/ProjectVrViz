@@ -20,8 +20,6 @@ public partial class BaseLevel : Node3D
 
         if (useVr)
         {
-            GetViewport().UseXR = true;
-
             var vrScene = GD.Load<PackedScene>(
                 "res://scenes/characters/player/VR/VRPlayer.tscn"
             );

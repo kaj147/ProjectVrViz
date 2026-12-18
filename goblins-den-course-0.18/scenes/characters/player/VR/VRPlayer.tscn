@@ -7,10 +7,16 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vrplayer"]
 radius = 0.3
 
-[node name="VrPlayer" type="CharacterBody3D" unique_id=517584306]
+[node name="VrPlayer" type="CharacterBody3D" unique_id=517584306 node_paths=PackedStringArray("origin", "camera", "leftHand", "rightHand", "selectRaycast", "weaponReachRaycast")]
 collision_layer = 2
 collision_mask = 101
 script = ExtResource("1_x5k7g")
+origin = NodePath("XROrigin3D")
+camera = NodePath("XROrigin3D/XRCamera3D")
+leftHand = NodePath("XROrigin3D/LeftHand")
+rightHand = NodePath("XROrigin3D/RightHand")
+selectRaycast = NodePath("XROrigin3D/RightHand/SelectRaycast")
+weaponReachRaycast = NodePath("XROrigin3D/RightHand/WeaponReachRaycast")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=330882319]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://tktvvhry0jfp"]
 
 [ext_resource type="PackedScene" uid="uid://c2qlyjbybc3i2" path="res://assets/meshes/doors/door.glb" id="1_bu3y2"]
-[ext_resource type="Script" path="res://scenes/door/Door.cs" id="1_odsy8"]
+[ext_resource type="Script" uid="uid://oyghrnlhctfv" path="res://scenes/door/Door.cs" id="1_odsy8"]
 [ext_resource type="PackedScene" uid="uid://6mjxl2ykkddj" path="res://assets/meshes/doors/door-frame.glb" id="3_u3mo4"]
 
 [sub_resource type="Animation" id="Animation_odsy8"]
@@ -91,6 +91,7 @@ libraries/ = SubResource("AnimationLibrary_iwle0")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63187504, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_bu3y2")
+disabled = true
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2028929055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.5)
@@ -115,7 +116,7 @@ omni_attenuation = 2.0
 [node name="Frame" parent="." unique_id=601091102 instance=ExtResource("3_u3mo4")]
 unique_name_in_owner = true
 
-[node name="DoorFrame" parent="Frame" index="0" unique_id=490091922]
+[node name="DoorFrame" parent="Frame" index="0" unique_id=467137306]
 surface_material_override/0 = SubResource("StandardMaterial3D_u3mo4")
 
 [node name="EditorKeyIndicator" type="MeshInstance3D" parent="." unique_id=161264554]
