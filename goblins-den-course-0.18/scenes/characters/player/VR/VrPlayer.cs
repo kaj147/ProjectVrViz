@@ -28,12 +28,6 @@ public partial class VrPlayer : BasePlayer
         // De XR-nodes worden gecachet en de raycasts worden beschikbaar gemaakt aan BasePlayer.
         // BaseLevel kiest al de VR-speler, initialiseert OpenXR en zet Viewport.UseXR aan.
         GetViewport().UseXR = true;
-        // origin = GetNode<XROrigin3D>("XROrigin3D");
-        // camera = origin.GetNode<XRCamera3D>("XRCamera3D");
-        // leftHand = origin.GetNode<XRController3D>("LeftHand");
-        // rightHand = origin.GetNode<XRController3D>("RightHand");
-        // selectRaycast = rightHand.GetNode<RayCast3D>("SelectRaycast");
-        // weaponReachRaycast = rightHand.GetNode<RayCast3D>("WeaponReachRaycast");
 
         // Handig bij het controleren of de controllers aan hun verwachte trackers gekoppeld zijn.
         GD.Print($"VR controllers configured - left tracker: {leftHand.Tracker}, right tracker: {rightHand.Tracker}");
@@ -106,12 +100,7 @@ public partial class VrPlayer : BasePlayer
                 return stick;
             }
         }
-        return Input.GetVector(
-            "VrMoveLeft",
-            "VrMoveRight",
-            "VrMoveForward",
-            "VrMoveBack"
-        );   
+        return Vector2.Zero;
     }
 
     private void ProcessSnapTurn()
@@ -128,7 +117,9 @@ public partial class VrPlayer : BasePlayer
             if (stick.Length() == 0.0f)
                 stick = rightHand.GetVector2("secondary");
 
-            if (stick.Length() > StickDeadzone)
+            // Draai alleen wanneer de horizontale uitslag boven de deadzone ligt én sterker is
+            // dan de verticale uitslag. Omhoog/omlaag duwen (met lichte X-drift) draait dus niet.
+            if (Mathf.Abs(stick.X) > StickDeadzone && Mathf.Abs(stick.X) > Mathf.Abs(stick.Y))
             {
                 // Alleen de horizontale richting bepaalt links/rechts draaien.
                 ulong now = Time.GetTicksMsec();
