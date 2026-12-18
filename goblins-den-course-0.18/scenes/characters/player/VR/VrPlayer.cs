@@ -106,7 +106,12 @@ public partial class VrPlayer : BasePlayer
                 return stick;
             }
         }
-        return Vector2.Zero;
+        return Input.GetVector(
+            "VrMoveLeft",
+            "VrMoveRight",
+            "VrMoveForward",
+            "VrMoveBack"
+        );   
     }
 
     private void ProcessSnapTurn()
